@@ -1,0 +1,15 @@
+✔ legacy Site backup round trip preserves all records, links, OCR and attachment fields (4.324858ms)
+✔ portable backup round trip preserves theme/font as well (0.565122ms)
+✔ valid empty ledger allowed, but export status cannot be mistaken for a backup (0.519984ms)
+✔ reject malformed and orphaned records (0.921098ms)
+✔ reject duplicate IDs, unpaired transfers and unsafe receipt URLs (0.865204ms)
+✔ all HTML script and stylesheet references are present locally (0.779756ms)
+✔ backup restoration invokes normal persistence with unchanged record data (4.401054ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.310588

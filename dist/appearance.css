@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..750&family=Manrope:wght@400..750&family=Outfit:wght@400..750&display=swap');
+
+:root[data-font="inter"] { font-family: Inter, system-ui, sans-serif; }
+:root[data-font="manrope"] { font-family: Manrope, system-ui, sans-serif; }
+:root[data-font="outfit"] { font-family: Outfit, system-ui, sans-serif; }
+:root {
+  --theme-tint: #86a9c2;
+  --theme-ink: #192b43;
+  --theme-muted: #516174;
+  --chart-1: #28537d;
+  --chart-2: #548bbb;
+  --chart-3: #577d9e;
+  --chart-4: #315e92;
+  --chart-5: #89b3ce;
+  --chart-6: #3b7d91;
+  --chart-7: #6477ac;
+  --chart-8: #a4c6df;
+  --chart-9: #2f496c;
+  --chart-income: #285b88;
+  --chart-spending: #86afd0;
+}
+:root[data-theme="forest"] {
+  --theme-tint: #8eba9d;
+  --theme-ink: #182f25;
+  --theme-muted: #40594c;
+  --chart-1: #377d5d;
+  --chart-2: #4e9b74;
+  --chart-3: #88b68a;
+  --chart-4: #194e3d;
+  --chart-5: #68a88c;
+  --chart-6: #356d65;
+  --chart-7: #a6c990;
+  --chart-8: #43764a;
+  --chart-9: #627f50;
+  --chart-income: #27694b;
+  --chart-spending: #8ab596;
+}
+:root[data-theme="lavender"] {
+  --theme-tint: #c2abd9;
+  --theme-ink: #302340;
+  --theme-muted: #564666;
+  --chart-1: #593679;
+  --chart-2: #946bbc;
+  --chart-3: #afa0d2;
+  --chart-4: #694a9b;
+  --chart-5: #c4a2d4;
+  --chart-6: #786ca5;
+  --chart-7: #a65f9a;
+  --chart-8: #ba8abc;
+  --chart-9: #49335f;
+  --chart-income: #67448e;
+  --chart-spending: #b197cd;
+}
+:root[data-theme="amber"] {
+  --theme-tint: #d8b881;
+  --theme-ink: #412e1b;
+  --theme-muted: #624e35;
+  --chart-1: #855323;
+  --chart-2: #bc8536;
+  --chart-3: #d5ad65;
+  --chart-4: #99581c;
+  --chart-5: #e3c27c;
+  --chart-6: #b67249;
+  --chart-7: #ad9656;
+  --chart-8: #c99472;
+  --chart-9: #694b30;
+  --chart-income: #94601f;
+  --chart-spending: #d4ac62;
+}
+:root[data-theme] {
+  --theme-canvas: color-mix(in srgb, var(--theme-tint) 24%, white);
+  --theme-panel: color-mix(in srgb, var(--theme-tint) 3%, white);
+  --theme-control: color-mix(in srgb, var(--theme-tint) 13%, white);
+  --theme-hover: color-mix(in srgb, var(--theme-tint) 24%, white);
+  --theme-glass: color-mix(in srgb, var(--theme-tint) 5%, #fffffff2);
+  --theme-preview: var(--theme-control);
+  --theme-preview-ink: var(--theme-ink);
+  --surface: var(--theme-panel);
+  --line: color-mix(in srgb, var(--theme-tint) 33%, white);
+  --muted: var(--theme-muted);
+  --accent: var(--theme-ink);
+  color: var(--theme-ink);
+  background: var(--theme-canvas);
+}
+[data-theme] body {
+  background: radial-gradient(ellipse at 8% 0%, white 0, transparent 68%), linear-gradient(140deg, white 0%, var(--theme-canvas) 100%);
+}
+[data-theme] main { background: linear-gradient(145deg,white 12%,var(--theme-glass) 65%,var(--theme-control)); }
+[data-theme] aside { background: var(--theme-glass); }
+[data-theme] :is(.planner-pane,.activity-pane) { background: linear-gradient(145deg,var(--theme-panel),var(--theme-control)); }
+[data-theme] :is(.planner-balance,.calendar-grid,.activity-entry,.workspace-modes button[aria-pressed="true"],.panel) { background: var(--theme-panel); }
+[data-theme] :is(.workspace-capture,.entry-icon,.balance-symbol,.avatar,.chip,.calendar-day[aria-current],.workspace-modes small,.activity-group summary small,.table th) { background: var(--theme-control); color: var(--theme-ink); }
+[data-theme] :is(.brand-icon,.primary,.workspace-capture button:first-child,.calendar-day[aria-pressed="true"],nav a[aria-current],.editor-icon) { background: var(--theme-ink); border-color: var(--theme-ink); color: white; }
+[data-theme] :is(.primary,.workspace-capture button:first-child,nav a[aria-current]):hover { background: color-mix(in srgb,var(--theme-ink) 80%,var(--theme-tint)); color: white; }
+[data-theme] :is(.breadcrumb,nav a,.workspace-modes button,.activity-group summary,.spending-donut-core strong) { color: var(--theme-ink); }
+[data-theme] :is(nav a:not([aria-current]),.table tbody tr,.calendar-day:not([aria-pressed="true"])):hover { background: var(--theme-hover); }
+[data-theme] .metric.main { background: radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--theme-ink) 65%,var(--theme-tint)),transparent 75%),var(--theme-ink); border-color: var(--theme-ink); }
+[data-theme] :is(.metric:not(.main),.metric-label svg) { background: var(--theme-panel); }
+[data-theme] #drawer { background: linear-gradient(145deg,var(--theme-panel),var(--theme-control)); }
+[data-theme] :is(.editor-section,.receipt-actions button,.receipt-preview:not(:empty),#editor .form-actions,#editor .editor-body > p) { background: var(--theme-panel); }
+[data-theme] :is(.receipt-editor,.editor-close,.editor-cancel,.receipt-tile,.feature-panel button,.feature-links a,.transaction-tools button,.filter-bar input,.filter-bar select,.toolbar select,.appearance-controls select),
+[data-theme] #editor .field :is(input,select,textarea):not(.review-field) { background-color: var(--theme-control); color: var(--theme-ink); }
+[data-theme] .receipt-editor { background-image: none; }
+[data-theme] :is(.receipt-actions button,.feature-links a,.feature-panel button,.transaction-tools button):hover { background: var(--theme-hover); }
+[data-theme] :is(#editor .field,.editor-section h3,.receipt-title,.editor-body > p) { color: var(--theme-ink); }
+
+.appearance-panel { margin-bottom: 13px; }
+.appearance-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 15px; align-items: stretch; margin-top: 12px; }
+.appearance-controls { display: grid; gap: 10px; align-content: start; }
+.appearance-controls select { width: 100%; border: 0; background-color: #e8f0f7; }
+.appearance-preview { display: grid; align-content: center; gap: 7px; border-radius: 13px; padding: 13px; background: linear-gradient(145deg, white, var(--theme-preview)); border: 1px solid var(--line); color: var(--theme-preview-ink); }
+.appearance-preview > strong { font-size: 1.28rem; letter-spacing: -.035em; }
+.appearance-preview > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; font-size: .875rem; }
+@media(max-width:380px) { .appearance-layout { grid-template-columns: 1fr; } }
+
+/* Data series use deeper versions of the theme colors for visibility. */
+[data-theme] .chart-bars i,
+[data-theme] .legend i { background: var(--chart-income); }
+[data-theme] .chart-bars i+i,
+[data-theme] .legend span+span i { background: var(--chart-spending); }
+[data-theme] .feature-body .track i { background: var(--chart-income); }

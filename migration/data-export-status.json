@@ -1,0 +1,14 @@
+{
+  "site": "Amber Ledger Studio",
+  "sourceVersion": 12,
+  "sourceCommit": "4b8b1b2a996422d9d700b507548fa912c9dbf148",
+  "status": "browser-export-required",
+  "hostedD1Bindings": [],
+  "hostedD1Tables": [],
+  "recordsExported": null,
+  "reason": "The original app stores personal records in IndexedDB and localStorage on the device and browser where it is used. Those records are not part of the source repository.",
+  "dataFile": null,
+  "howToExport": "Open the original site in the browser/profile containing your ledger; Settings > Download backup. Keep this JSON privately. Restore it from Settings > Restore backup in the standalone copy.",
+  "appearance": "Original backup omits separate appearance preferences. Record the original theme and font, or use migration/export-original-console.js to include them.",
+  "attachments": "The original JSON backup includes embedded receipt images and OCR metadata that exist in saved ledger state."
+}

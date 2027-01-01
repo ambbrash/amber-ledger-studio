@@ -1,0 +1,23 @@
+# Never commit actual financial records
+*backup*.json
+!tests/fixture-backup.json
+.env*
+node_modules/
+
+# Local ledger data, bank exports, attachments and secrets
+/backups/
+/data/
+/receipts/
+/uploads/
+/private/
+*.csv
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+.DS_Store

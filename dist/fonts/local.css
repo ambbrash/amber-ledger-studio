@@ -1,0 +1,5 @@
+/* Bundled offline fallback faces; original Google Fonts imports remain available. */
+@font-face {font-family:Inter;src:url(inter/Inter_400Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face {font-family:Inter;src:url(inter/Inter_700Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face {font-family:Manrope;src:url(manrope/Manrope_400Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face {font-family:Manrope;src:url(manrope/Manrope_700Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}

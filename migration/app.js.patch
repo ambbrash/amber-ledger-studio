@@ -1,0 +1,33 @@
+--- ../checkout/.sites-checkout/dist/app.js	2026-12-30 23:27:35.638720496 -0500
++++ dist/app.js	2026-12-31 00:20:14.092897628 -0500
+@@ -322,7 +322,7 @@
+       '<div class="toolbar">'+action('Add account','new-account','plus')+'</div><div class="panel">'+(accountRows || '<div class="empty">Add an account to start tracking transactions.</div>')+'</div>',
+     reports: () => featureLinks()+(id==='budget' ? budgetView() : id==='bills' ? billsView() : id==='worth' ? worthView() : toolbar(exportButton())+metrics(rows)+reportPanels(rows)),
+     receipts: () => receiptLibrary(),
+-    settings: () => appearanceSettings()+rulesView()+'<section class="panel settings"><h2>Ledger data</h2><p>Transactions and accounts are saved in this browser.</p><div class="controls">'+action('Download backup','backup','down')+exportButton()+'</div></section>'+
++    settings: () => appearanceSettings()+rulesView()+'<section class="panel settings"><h2>Ledger data</h2><p>Transactions and accounts are saved in this browser.</p><div class="controls">'+action('Download backup','backup','down')+action('Restore backup','restore','up')+exportButton()+'</div></section>'+
+       (state.sample ? '<section class="panel settings"><h2>Sample data</h2><p>Remove the example entries and accounts to start your own ledger.</p>'+action('Remove sample data','clear')+'</section>' : '')
+   };
+   $('#content').innerHTML = views[name]();
+@@ -592,7 +592,8 @@
+       const rows = visibleRows(currentAccount());
+       csvExport($('#query') ? filtered(rows) : rows);
+     },
+-    backup: () => download('amber-ledger-backup.json','application/json',JSON.stringify(state,null,2)),
++    backup: downloadPortableBackup,
++    restore: () => $('#restore').click(),
+     clear: () => openEditor('Remove sample data','<p>Remove the example transactions and any sample accounts with no personal entries?</p>','Remove sample data',async () => {
+       const removedTransfers = new Set(state.transactions.filter(item=>item.id.startsWith('example-') && item.transfer).map(item=>item.transfer));
+       const transactions = state.transactions.filter(item => !item.id.startsWith('example-')).map(item=>removedTransfers.has(item.transfer) ? {...item,transfer:undefined} : item);
+@@ -603,6 +604,11 @@
+   };
+   actions[button.dataset.action]?.();
+ });
++$('#restore').addEventListener('change',async event => {
++  const file = event.target.files[0];
++  event.target.value = '';
++  if (file) await restoreLedgerFile(file);
++});
+ $('#add').onclick = () => transactionEditor();
+ $('#scan').onclick = () => transactionEditor(null,true);
+ function renderRoute() {
