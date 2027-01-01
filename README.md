@@ -71,7 +71,7 @@ The original Site's ChatGPT-based private access is **not** portable. Standalone
 
 ## GitHub development workflow
 
-This repository is intended to remain private. Clone it locally and open it in VS Code:
+This repository is public for free GitHub Pages hosting. Clone it locally and open it in VS Code:
 
 ```sh
 git clone https://github.com/ambbrash/amber-ledger-studio.git
@@ -79,6 +79,6 @@ cd amber-ledger-studio
 python -m http.server 8000 --directory dist
 ```
 
-Edit the files under `dist/`, run the tests above, and commit only source code. Never commit real financial backups, bank statements, receipt photos or credentials. Keep backups outside the repository. The repository is not a live website or a database; GitHub Pages is not configured because a privately accessible deployment is required. Use the local server until authenticated hosting is configured.
+Edit the files under `dist/`, run the tests above, and commit only source code. Never commit real financial backups, bank statements, receipt photos or credentials. Keep backups outside the repository. GitHub Pages publishes only the static app from `dist/` using `.github/workflows/pages.yml`. Every push to `main` runs the backup tests and automatically redeploys. Live URL: https://ambbrash.github.io/amber-ledger-studio/. There is no login or hosted database. Browser data is isolated by origin, not path: other apps on the same `ambbrash.github.io` origin may access the same browser storage. For sensitive records use a separate dedicated browser profile or an independently hosted, access-controlled origin. Keep private backups outside the repository.
 
 Before pushing updates, run `git status` and review the staged files.
